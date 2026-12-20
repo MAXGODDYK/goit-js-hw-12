@@ -5,6 +5,13 @@ const gallery = document.querySelector('.gallery');
 const loader = document.querySelector('.loader-area');
 const lightbox = GLightbox({ selector: '.gallery-link', loop: true });
 
+// GLightbox renders descriptions as HTML. Pass escaped text, not API markup.
+function escapeCaption(text) {
+  const node = document.createElement('span');
+  node.textContent = text;
+  return node.innerHTML;
+}
+
 function makeCard(image) {
   const li = document.createElement('li');
   li.className = 'gallery-item';
@@ -13,9 +20,11 @@ function makeCard(image) {
   link.href = image.largeImageURL;
   link.dataset.gallery = 'pixabay-results';
   link.dataset.type = 'image';
+  const caption = String(image.tags ?? '');
+  link.dataset.description = escapeCaption(caption);
   const photo = document.createElement('img');
   photo.src = image.webformatURL;
-  photo.alt = image.tags;
+  photo.alt = caption;
   photo.loading = 'lazy';
   photo.width = 360;
   photo.height = 152;

@@ -83,10 +83,12 @@ form.addEventListener('submit', async event => {
 });
 
 loadMore.addEventListener('click', async () => {
-  if (!query || loadMore.disabled) return;
+  if (!query || loadMore.disabled || !loadMore.classList.contains('is-visible'))
+    return;
   const current = requestId;
   const nextPage = page + 1;
   loadMore.disabled = true;
+  hideLoadMoreButton();
   showLoader();
 
   try {
@@ -110,7 +112,11 @@ loadMore.addEventListener('click', async () => {
         : 'smooth',
     });
   } catch {
-    if (current === requestId) notify('error', errorMessage);
+    if (current === requestId) {
+      notify('error', errorMessage);
+      // The previously visible button means this query still has a next page.
+      showLoadMoreButton();
+    }
   } finally {
     if (current === requestId) {
       loadMore.disabled = false;
