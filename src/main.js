@@ -135,3 +135,6 @@ demoControl.addEventListener('change', () => {
   clearGallery();
   hideLoader();
 });
+
+// Keep native form navigation disabled until the submit handler is ready.
+form.querySelector('button[type="submit"]').disabled = false;
