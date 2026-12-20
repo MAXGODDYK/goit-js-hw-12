@@ -23,6 +23,7 @@ export default defineConfig(({ command }) => {
     root: sourceRoot,
     build: {
       sourcemap: true,
+      assetsInlineLimit: 0,
       rollupOptions: {
         // підхоплює будь-який src/*.html — мультисторінковість «безкоштовно»
         input: glob.sync('*.html', { cwd: sourceRoot, absolute: true }),
